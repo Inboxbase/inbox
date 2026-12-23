@@ -1,0 +1,15 @@
+{
+  "name": "inbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "INBOX: the wallet mailbox for Base. Sealed messages to any wallet address.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test:e2e": "node tests/e2e.js"
+  },
+  "dependencies": {
+    "tweetnacl": "^1.0.3",
+    "viem": "^2.21.0"
+  }
+}

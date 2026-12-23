@@ -1,0 +1,13 @@
+[Unit]
+Description=INBOX app (wallet mailbox for Base) on 8310
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/axidya/apps/inbox
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
