@@ -1,0 +1,26 @@
+INBOX E2E against http://127.0.0.1:8310
+wallet A (sender, registers): 0x46fCde1aaCc8Ae61E69240FeDAE534277Ae5b7F7
+wallet B (never connected):   0xF98F16c51575fF4B7D8C8271b0D710B3795da3EE
+stats before: {"sealedWaiting":0,"totalSent":4,"boxesOpened":2}
+PASS  A registers its encryption key
+PASS  B has no published key (never connected)
+PASS  courier message stored  [ec067e49-5c77-4651-aca5-4692a3c8be18]
+stats after courier send: {"sealedWaiting":1,"totalSent":5,"boxesOpened":2}
+PASS  sealedWaiting +1
+PASS  totalSent +1
+PASS  B opens a session with one signature
+PASS  count endpoint: B has 1 unopened  [{"address":"0xf98f16c51575ff4b7d8c8271b0d710b3795da3ee","unopened":1}]
+PASS  B sees the sealed message in its box
+PASS  listing carries share A only
+PASS  stranger cannot release share B
+PASS  B decrypts the exact original text  ["INBOX E2E courier round trip: the vault doors open at dawn, bring the ledger."]
+PASS  B marks the message opened
+stats after open: {"sealedWaiting":0,"totalSent":5,"boxesOpened":3}
+PASS  sealedWaiting back down
+PASS  boxesOpened +1
+PASS  direct round trip decrypts exactly  ["INBOX E2E direct round trip: sealed to your own key, no courier."]
+PASS  direct message opened via session
+PASS  direct to unregistered wallet refused  [RECIPIENT_NOT_REGISTERED]
+PASS  handle claim is LAUNCH-GATED  [HANDLE_LAUNCH_GATED]
+stats final: {"sealedWaiting":0,"totalSent":6,"boxesOpened":3}
+E2E RESULT: PASS
