@@ -2,11 +2,46 @@
 
 # INBOX
 
-**Live:** https://inbox.in.net · **Contact:** inboxbase@icloud.com · **Network:** Base
+**Sealed mail for your wallet on Base. Write to any holder; only their signature opens it.**
 
-The Chrome extension is in review preparation: the landing carries its "coming soon" notice, and the unpacked build lives in `extension/` in this repo.
+[Live site](https://inbox.in.net) \u00b7 [X @Inboxbase](https://x.com/Inboxbase) \u00b7 Contact: inboxbase@icloud.com \u00b7 Network: Base
 
-INBOX is the wallet mailbox for Base. Every Base wallet already has mail: anyone can send a sealed (end-to-end encrypted) message to any wallet address, even one that has never connected. Only the owner of that wallet can open it, with their own signature. A public counter shows how many sealed messages are waiting.
+![The INBOX home page](media/site-home.jpg)
+
+## What it is
+
+Every Base wallet already has mail. Anyone can send a sealed, end-to-end encrypted letter to any wallet address, even one that has never connected to INBOX. The letter waits in that wallet's box, and only the owner's own signature opens it. A public counter shows how many sealed letters are waiting across all boxes, and nothing else.
+
+Demo video: [media/inbox-demo.mp4](media/inbox-demo.mp4) (the live site, the guide, the $INBOX panel and the seal flow).
+
+## What we build
+
+| Product | What it does |
+| --- | --- |
+| **The box (web)** | The landing at inbox.in.net is the receiving box: connect a wallet and the sealed letters waiting for it are there to open. It carries the live public counter. There is no compose form on the landing by design. |
+| **Chrome extension** | Where letters arrive and where you send them. The toolbar badge shows the unopened count; the popup lists sealed letters, decrypts them locally and carries the compose form. Status: coming soon, the unpacked build is in `extension/`. |
+| **The seal service** | One Node backend that stores ciphertext, public keys and split key shares. It never holds plaintext and never holds a private key. API documented below. |
+
+![Mail between holders](media/view-guide.jpg)
+
+## How the seal works
+
+![Write, seal, wait, sign to open](media/how-it-works.png)
+
+Letters are encrypted in the sender's browser with NaCl box (X25519 key exchange, XSalsa20-Poly1305). Keys derive from a wallet signature over a fixed domain message, so the same wallet derives the same keypair on any device and no key material is stored on any server.
+
+- **Direct:** the recipient has published a public key; the server stores ciphertext only.
+- **Courier:** the recipient has never connected. A random one-time key is split into two XOR shares; share B sits in a separate vault file and is released only after the recipient proves control of the address with a fresh signature. The honest limit of courier mode is stated in the trust model below.
+
+**Quantum direction.** The key exchange layer is modular by design: a hybrid post-quantum exchange (X25519 combined with ML-KEM) is on the roadmap as the second key version, so letters sealed today migrate without changing the product. What is live today is X25519, stated plainly.
+
+![Postage on Base](media/view-token.jpg)
+
+## $INBOX
+
+$INBOX launches on Base via Clanker. Tax: **3% on buys and sells: 2.5% to the project, 0.5% to Clanker.** The project share funds the relays and indexers that move the mail. At launch, a first letter to a stranger will carry a small $INBOX anti-spam fee; mail between contacts stays free, and holders can claim a name for their box. None of that is active before launch, and sending a letter today is free. There is no market data until the token exists.
+
+---
 
 ## The two clients
 
