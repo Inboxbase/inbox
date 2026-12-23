@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>INBOX</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-48.png" alt="INBOX seal">
+    <div>
+      <h1>INBOX</h1>
+      <p id="box-line">Sealed mail for your wallet.</p>
+    </div>
+  </header>
+
+  <div id="connect-view" style="display:none">
+    <p class="note">Connect your wallet to open your box. A page opens where your wallet signs; your key is derived there and handed to this extension.</p>
+    <button id="connect-btn" class="primary">Connect wallet</button>
+  </div>
+
+  <div id="box-view" style="display:none">
+    <p id="count-line" class="count"></p>
+    <div id="mail-list"></div>
+
+    <div class="rule"></div>
+    <h2>Send sealed mail</h2>
+    <label>To (wallet address)</label>
+    <input id="to" type="text" placeholder="0x..." spellcheck="false">
+    <label>Message</label>
+    <textarea id="text" rows="4" placeholder="Write it. It is sealed on this device before it leaves."></textarea>
+    <button id="send-btn" class="primary">Seal and send</button>
+    <p id="send-status" class="note"></p>
+  </div>
+
+  <p id="status" class="note"></p>
+
+<script src="config.js"></script>
+<script src="lib/nacl.min.js"></script>
+<script src="lib/inbox-crypto.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
